@@ -679,12 +679,21 @@ class ReportPdfService {
   }
 
   String calculateGrade(double percentage) {
-    if (percentage >= 80.0) return 'A+';
-    if (percentage >= 70.0) return 'A';
-    if (percentage >= 60.0) return 'B';
-    if (percentage >= 50.0) return 'C';
-    if (percentage >= 33.0) return 'D';
-    return 'F';
+    if (percentage >= 96.0) return 'A++';
+    if (percentage >= 91.0) return 'A+';
+    if (percentage >= 86.0) return 'A';
+    if (percentage >= 81.0) return 'B++';
+    if (percentage >= 76.0) return 'B+';
+    if (percentage >= 71.0) return 'B';
+    if (percentage >= 61.0) return 'C+';
+    if (percentage >= 51.0) return 'C';
+    if (percentage >= 40.0) return 'D';
+    return 'No grade';
+  }
+
+  String calculateGradeFromMarks(double obtained, double maximum) {
+    final percentage = maximum > 0 ? obtained / maximum * 100 : 0.0;
+    return calculateGrade(percentage);
   }
 
   // 5. Class Exam Results Merit List PDF (from ExamClassResults)
@@ -754,6 +763,11 @@ class ReportPdfService {
               color: _textColor,
             ),
           ),
+          pw.SizedBox(height: 4),
+          pw.Text(
+            'Grades use the unrounded percentage calculated from obtained and maximum marks.',
+            style: const pw.TextStyle(fontSize: 7, color: _mutedColor),
+          ),
           pw.SizedBox(height: 6),
           pw.TableHelper.fromTextArray(
             headers: [
@@ -773,7 +787,7 @@ class ReportPdfService {
                 st.totalObtained.toStringAsFixed(1),
                 st.totalMaximum.toStringAsFixed(0),
                 '${st.percentage.toStringAsFixed(1)}%',
-                calculateGrade(st.percentage),
+                calculateGradeFromMarks(st.totalObtained, st.totalMaximum),
                 isPassed ? 'PASS' : 'FAIL',
               ];
             }).toList(),
@@ -887,7 +901,10 @@ class ReportPdfService {
         crestBytes.lengthInBytes,
       ),
     );
-    final grade = calculateGrade(studentResult.percentage);
+    final grade = calculateGradeFromMarks(
+      studentResult.totalObtained,
+      studentResult.totalMaximum,
+    );
     final isPassed = studentResult.percentage >= 33.0;
     final sessionSubtitle =
         academicYear != null && academicYear.trim().isNotEmpty
@@ -1122,43 +1139,41 @@ class ReportPdfService {
               border: pw.Border.all(color: _borderColor),
               borderRadius: pw.BorderRadius.circular(4),
             ),
-            child: pw.Row(
-              mainAxisAlignment: pw.MainAxisAlignment.spaceAround,
+            child: pw.Wrap(
+              spacing: 12,
+              runSpacing: 5,
               children: [
                 pw.Text(
-                  'Grading System: ',
+                  'Grading System',
                   style: pw.TextStyle(
                     fontSize: 7,
                     fontWeight: pw.FontWeight.bold,
                     color: _textColor,
                   ),
                 ),
-                pw.Text(
-                  'A+ (>=80%)',
-                  style: const pw.TextStyle(fontSize: 7, color: _mutedColor),
-                ),
-                pw.Text(
-                  'A (70-79%)',
-                  style: const pw.TextStyle(fontSize: 7, color: _mutedColor),
-                ),
-                pw.Text(
-                  'B (60-69%)',
-                  style: const pw.TextStyle(fontSize: 7, color: _mutedColor),
-                ),
-                pw.Text(
-                  'C (50-59%)',
-                  style: const pw.TextStyle(fontSize: 7, color: _mutedColor),
-                ),
-                pw.Text(
-                  'D (33-49%)',
-                  style: const pw.TextStyle(fontSize: 7, color: _mutedColor),
-                ),
-                pw.Text(
-                  'F (<33%)',
-                  style: const pw.TextStyle(fontSize: 7, color: _mutedColor),
-                ),
+                for (final band in const [
+                  'A++ (>=96%)',
+                  'A+ (91-<96%)',
+                  'A (86-<91%)',
+                  'B++ (81-<86%)',
+                  'B+ (76-<81%)',
+                  'B (71-<76%)',
+                  'C+ (61-<71%)',
+                  'C (51-<61%)',
+                  'D (40-<51%)',
+                  'No grade (0-<40%)',
+                ])
+                  pw.Text(
+                    band,
+                    style: const pw.TextStyle(fontSize: 7, color: _mutedColor),
+                  ),
               ],
             ),
+          ),
+          pw.SizedBox(height: 4),
+          pw.Text(
+            'Grades use the unrounded percentage calculated from obtained and maximum marks.',
+            style: const pw.TextStyle(fontSize: 7, color: _mutedColor),
           ),
           pw.SizedBox(height: 36),
 

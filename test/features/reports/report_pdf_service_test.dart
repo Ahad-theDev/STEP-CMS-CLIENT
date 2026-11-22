@@ -15,14 +15,47 @@ void main() {
   group('ReportPdfService PDF Generation Test Suite', () {
     final pdfService = ReportPdfService.instance;
 
-    test('calculateGrade assigns correct academic grades', () {
-      expect(pdfService.calculateGrade(95.0), 'A+');
-      expect(pdfService.calculateGrade(80.0), 'A+');
-      expect(pdfService.calculateGrade(75.0), 'A');
-      expect(pdfService.calculateGrade(65.0), 'B');
-      expect(pdfService.calculateGrade(55.0), 'C');
-      expect(pdfService.calculateGrade(40.0), 'D');
-      expect(pdfService.calculateGrade(32.9), 'F');
+    test('calculateGrade matches the school Excel formula at each boundary', () {
+      const bands = [
+        (96.0, 'A++'),
+        (91.0, 'A+'),
+        (86.0, 'A'),
+        (81.0, 'B++'),
+        (76.0, 'B+'),
+        (71.0, 'B'),
+        (61.0, 'C+'),
+        (51.0, 'C'),
+        (40.0, 'D'),
+        (0.0, 'No grade'),
+      ];
+      for (var i = 0; i < bands.length; i++) {
+        final (minimum, grade) = bands[i];
+        expect(pdfService.calculateGrade(minimum), grade);
+        expect(pdfService.calculateGrade(minimum + 0.01), grade);
+        if (i < bands.length - 1) {
+          expect(pdfService.calculateGrade(minimum - 0.01), bands[i + 1].$2);
+        }
+      }
+      expect(pdfService.calculateGrade(100.0), 'A++');
+      expect(pdfService.calculateGrade(308 / 375 * 100), 'B++');
+      expect(pdfService.calculateGrade(95.999), 'A+');
+      expect(pdfService.calculateGrade(39.999), 'No grade');
+    });
+
+    test('grades use original marks without rounding across a boundary', () {
+      for (final minimum in [96.0, 91.0, 86.0, 81.0, 76.0, 71.0, 61.0, 51.0, 40.0]) {
+        expect(
+          pdfService.calculateGradeFromMarks(minimum * 10 - 0.01, 1000),
+          pdfService.calculateGrade(minimum - 0.001),
+        );
+        expect(
+          pdfService.calculateGradeFromMarks(minimum * 10, 1000),
+          pdfService.calculateGrade(minimum),
+        );
+      }
+      expect(pdfService.calculateGradeFromMarks(308, 375), 'B++');
+      expect(pdfService.calculateGradeFromMarks(0, 100), 'No grade');
+      expect(pdfService.calculateGradeFromMarks(0, 0), 'No grade');
     });
 
     test('generateDailyAttendancePdf produces valid PDF bytes', () async {
