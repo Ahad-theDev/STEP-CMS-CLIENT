@@ -249,7 +249,7 @@ class _RequestPasswordResetScreenState
                             ),
                             const SizedBox(height: 24),
                             const Text(
-                              'City Ideal School',
+                              'CMS',
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                 color: CampusStyle.muted,

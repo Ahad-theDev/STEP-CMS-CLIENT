@@ -7,7 +7,7 @@
 import 'package:flutter/material.dart';
 import 'app_colors.dart';
 
-/// Centralized theme configuration for the City Ideal School app.
+/// Centralized theme configuration for the CMS app.
 class AppTheme {
   AppTheme._();
 

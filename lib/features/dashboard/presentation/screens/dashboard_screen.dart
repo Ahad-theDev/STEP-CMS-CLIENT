@@ -173,10 +173,10 @@ class DashboardScreen extends ConsumerWidget {
       children: [
         Text(
           user.role == 'principal'
-              ? 'PRINCIPAL • CITY IDEAL SCHOOL'
+              ? 'PRINCIPAL • CMS'
               : user.role == 'teacher'
-              ? 'TEACHER • CITY IDEAL SCHOOL'
-              : 'ADMINISTRATION • CITY IDEAL SCHOOL',
+              ? 'TEACHER • CMS'
+              : 'ADMINISTRATION • CMS',
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: const TextStyle(
@@ -232,7 +232,7 @@ class DashboardScreen extends ConsumerWidget {
                                   // ),
                                   const SizedBox(height: 32),
                                   Text(
-                                    'City Ideal School',
+                                    'CMS',
                                     style: Theme.of(context)
                                         .textTheme
                                         .titleLarge

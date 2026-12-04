@@ -1,7 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="City Ideal School"
+        android:label="CMS"
         android:name="${applicationName}"
         android:icon="@mipmap/campus_launcher"
         android:roundIcon="@mipmap/campus_launcher">

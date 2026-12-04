@@ -214,7 +214,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       const Text(
-                        'CITY IDEAL SCHOOL',
+                        'CMS',
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 24,
@@ -225,7 +225,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                       ),
                       const SizedBox(height: 8),
                       const Text(
-                        'School portal',
+                        'Campus Management System',
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 14,
@@ -294,9 +294,9 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
           child: ClipRRect(
             borderRadius: BorderRadius.circular(12),
             child: Image.asset(
-              'lib/core/assets/logo/city_ideal_school.jpeg',
+              'lib/core/assets/logo/cms_logo.jpg',
               fit: BoxFit.contain,
-              semanticLabel: 'City Ideal School crest',
+              semanticLabel: 'CMS logo',
               errorBuilder: (context, error, stackTrace) => const Icon(
                 Icons.school_rounded,
                 size: 90,

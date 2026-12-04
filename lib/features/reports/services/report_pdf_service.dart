@@ -58,7 +58,7 @@ class ReportPdfService {
                 crossAxisAlignment: pw.CrossAxisAlignment.start,
                 children: [
                   pw.Text(
-                    'CITY IDEAL SCHOOL',
+                    'CMS',
                     style: pw.TextStyle(
                       fontSize: 16,
                       fontWeight: pw.FontWeight.bold,
@@ -176,7 +176,7 @@ class ReportPdfService {
   }) async {
     final pdf = await _createDocument();
     final crestBytes = await rootBundle.load(
-      'lib/core/assets/logo/city_ideal_school.jpeg',
+      'lib/core/assets/logo/cms_logo.jpg',
     );
     final crest = pw.MemoryImage(
       crestBytes.buffer.asUint8List(
@@ -291,7 +291,7 @@ class ReportPdfService {
   }) async {
     final pdf = await _createDocument();
     final crestBytes = await rootBundle.load(
-      'lib/core/assets/logo/city_ideal_school.jpeg',
+      'lib/core/assets/logo/cms_logo.jpg',
     );
     final crest = pw.MemoryImage(
       crestBytes.buffer.asUint8List(
@@ -400,7 +400,7 @@ class ReportPdfService {
   }) async {
     final pdf = await _createDocument();
     final crestBytes = await rootBundle.load(
-      'lib/core/assets/logo/city_ideal_school.jpeg',
+      'lib/core/assets/logo/cms_logo.jpg',
     );
     final crest = pw.MemoryImage(
       crestBytes.buffer.asUint8List(
@@ -523,7 +523,7 @@ class ReportPdfService {
   }) async {
     final pdf = await _createDocument();
     final crestBytes = await rootBundle.load(
-      'lib/core/assets/logo/city_ideal_school.jpeg',
+      'lib/core/assets/logo/cms_logo.jpg',
     );
     final crest = pw.MemoryImage(
       crestBytes.buffer.asUint8List(
@@ -703,7 +703,7 @@ class ReportPdfService {
   }) async {
     final pdf = await _createDocument();
     final crestBytes = await rootBundle.load(
-      'lib/core/assets/logo/city_ideal_school.jpeg',
+      'lib/core/assets/logo/cms_logo.jpg',
     );
     final crest = pw.MemoryImage(
       crestBytes.buffer.asUint8List(
@@ -893,7 +893,7 @@ class ReportPdfService {
   }) async {
     final pdf = await _createDocument();
     final crestBytes = await rootBundle.load(
-      'lib/core/assets/logo/city_ideal_school.jpeg',
+      'lib/core/assets/logo/cms_logo.jpg',
     );
     final crest = pw.MemoryImage(
       crestBytes.buffer.asUint8List(

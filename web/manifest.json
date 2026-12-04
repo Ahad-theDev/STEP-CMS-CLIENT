@@ -1,11 +1,11 @@
 {
-    "name": "City Ideal School",
-    "short_name": "City Ideal",
+    "name": "CMS",
+    "short_name": "CMS",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#FFF4DF",
     "theme_color": "#FFF4DF",
-    "description": "City Ideal School portal",
+    "description": "Campus Management System portal",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

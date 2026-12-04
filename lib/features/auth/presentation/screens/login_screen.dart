@@ -300,7 +300,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                 const SizedBox(width: 6),
                                 const Flexible(
                                   child: Text(
-                                    'City Ideal School',
+                                    'CMS Portal',
                                     textAlign: TextAlign.center,
                                     style: TextStyle(
                                       fontSize: 11,
@@ -374,7 +374,7 @@ class _HeaderSection extends StatelessWidget {
           child: ClipRRect(
             borderRadius: BorderRadius.circular(18),
             child: Image.asset(
-              'lib/core/assets/logo/city_ideal_school.jpeg',
+              'lib/core/assets/logo/cms_logo.jpg',
               fit: BoxFit.contain,
               errorBuilder: (context, error, stackTrace) => const Icon(
                 Icons.school_rounded,
@@ -386,7 +386,7 @@ class _HeaderSection extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         const Text(
-          'CITY IDEAL SCHOOL',
+          'CMS',
           style: TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.w800,
